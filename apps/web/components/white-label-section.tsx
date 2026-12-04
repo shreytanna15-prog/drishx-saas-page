@@ -1,86 +1,122 @@
+"use client"
+
 import * as React from "react"
-import { ArrowRight } from "lucide-react"
 
 export function WhiteLabelSection() {
+  const [branded, setBranded] = React.useState(true)
+
   return (
-    <section className="w-full border-b border-[#F0A132]/10 px-6 py-24 lg:px-12" id="white-label">
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-14 max-w-2xl text-center">
-          <div className="mb-3 font-mono text-xs tracking-widest text-[#F0A132] uppercase">
-            [ YOUR BRAND ]
+    <section className="w-full border-y border-white/6 bg-[#080C11] px-6 py-24 lg:px-8" id="white-label">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-10 flex flex-col gap-6 lg:flex-row lg:items-end lg:justify-between">
+          <div className="max-w-xl">
+            <h2 className="text-3xl font-medium tracking-tight text-[#EAF0FA] sm:text-4xl">
+              Their counter experience. Your name on it.
+            </h2>
+            <p className="mt-4 text-base leading-relaxed text-[#AAB2C0]">
+              Logo, accent, domain, and store listings present as your wholesale platform. DrishX
+              stays the engine underneath.
+            </p>
           </div>
-          <h2 className="font-heading mb-4 text-4xl font-normal tracking-tight text-[#EAF0FA] sm:text-5xl">
-            Their counter experience. Your name on it.
-          </h2>
-          <p className="text-base leading-relaxed text-[#AAB2C0]">
-            Logo, colors, domain, and store listings present as your wholesale platform. DrishX
-            stays the engine underneath.
-          </p>
+          <div className="flex items-center gap-1 rounded-lg border border-white/10 bg-[#0B0F14] p-1">
+            <button
+              type="button"
+              onClick={() => setBranded(false)}
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                !branded ? "bg-white/10 text-[#EAF0FA]" : "text-[#AAB2C0] hover:text-[#EAF0FA]"
+              }`}
+            >
+              Engine
+            </button>
+            <button
+              type="button"
+              onClick={() => setBranded(true)}
+              className={`rounded-md px-3 py-1.5 text-xs font-medium transition-colors ${
+                branded ? "bg-[#F0A132] text-[#0B0F14]" : "text-[#AAB2C0] hover:text-[#EAF0FA]"
+              }`}
+            >
+              Your brand
+            </button>
+          </div>
         </div>
 
-        <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-14">
-          <div className="lg:col-span-5">
-            <ul className="space-y-6">
-              {[
-                {
-                  title: "Brand chrome",
-                  body: "Wordmark, accent color, and portal URL read as your company, not a generic tool.",
-                },
-                {
-                  title: "Shop-facing apps",
-                  body: "Web portal and mobile ordering carry your identity into every dispensary account.",
-                },
-                {
-                  title: "Ops stays yours",
-                  body: "Admin catalog, stock, and dispatch controls remain with your team.",
-                },
-              ].map((item) => (
-                <li key={item.title} className="flex gap-4">
-                  <span className="mt-1.5 h-2 w-2 shrink-0 rounded-full bg-[#F0A132]" />
-                  <div>
-                    <h3 className="mb-1 text-base font-semibold text-[#EAF0FA]">{item.title}</h3>
-                    <p className="text-sm leading-relaxed text-[#AAB2C0]">{item.body}</p>
-                  </div>
-                </li>
-              ))}
-            </ul>
+        <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0F1620]">
+          <div className="flex h-11 items-center justify-between border-b border-white/6 px-4">
+            <div className="flex items-center gap-2">
+              <div
+                className={`flex h-7 w-7 items-center justify-center rounded-md text-[10px] font-bold transition-colors ${
+                  branded ? "bg-[#F0A132] text-[#0B0F14]" : "bg-white/10 text-[#AAB2C0]"
+                }`}
+              >
+                {branded ? "YB" : "DX"}
+              </div>
+              <span className="text-sm font-medium text-[#EAF0FA]">
+                {branded ? "Partner Lens Co." : "DrishX Platform"}
+              </span>
+            </div>
+            <span className="font-mono text-[11px] text-[#AAB2C0]">
+              {branded ? "orders.yourbrand.com" : "platform.drishx.com"}
+            </span>
           </div>
 
-          <div className="lg:col-span-7">
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-[1fr_auto_1fr] sm:items-center">
-              <div className="rounded-2xl border border-white/10 bg-[#0F1620] p-5">
-                <div className="mb-4 font-mono text-[11px] text-[#AAB2C0]">BASE ENGINE</div>
-                <div className="mb-3 flex h-12 items-center gap-3 rounded-xl border border-white/8 bg-[#0B0F14] px-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-[#F0A132] text-xs font-bold text-[#0B0F14]">
-                    DX
+          <div className="grid gap-0 lg:grid-cols-2">
+            <div className="space-y-4 border-b border-white/6 p-6 lg:border-r lg:border-b-0">
+              <div className="text-[11px] tracking-wide text-[#AAB2C0] uppercase">Shop portal</div>
+              <div className="rounded-xl border border-white/6 bg-[#0B0F14] p-4">
+                <div className="mb-3 flex items-center justify-between">
+                  <span className="text-sm font-medium text-[#EAF0FA]">New Rx order</span>
+                  <span
+                    className={`rounded-full px-2 py-0.5 text-[10px] font-semibold ${
+                      branded
+                        ? "bg-[#F0A132]/20 text-[#F0A132]"
+                        : "bg-white/10 text-[#AAB2C0]"
+                    }`}
+                  >
+                    {branded ? "Branded" : "Default"}
                   </span>
-                  <span className="text-sm font-semibold text-[#EAF0FA]">DrishX Portal</span>
                 </div>
-                <div className="space-y-2">
-                  <div className="h-3 rounded bg-white/8" />
-                  <div className="h-3 w-4/5 rounded bg-white/6" />
-                  <div className="h-3 w-3/5 rounded bg-white/6" />
+                <div className="grid grid-cols-2 gap-2 text-[12px] text-[#AAB2C0]">
+                  <div className="rounded-md border border-white/6 px-3 py-2">SPH -2.25</div>
+                  <div className="rounded-md border border-white/6 px-3 py-2">CYL -0.50</div>
+                  <div className="rounded-md border border-white/6 px-3 py-2">Index 1.56</div>
+                  <div className="rounded-md border border-white/6 px-3 py-2">HC + AR</div>
                 </div>
+                <button
+                  type="button"
+                  className={`mt-4 w-full rounded-md py-2 text-xs font-semibold transition-colors ${
+                    branded
+                      ? "bg-[#F0A132] text-[#0B0F14]"
+                      : "bg-white/10 text-[#EAF0FA]"
+                  }`}
+                >
+                  Place order
+                </button>
               </div>
+            </div>
 
-              <div className="hidden justify-center sm:flex">
-                <ArrowRight className="h-5 w-5 text-[#F0A132]" />
-              </div>
-
-              <div className="rounded-2xl border border-[#F0A132]/35 bg-[#0F1620] p-5 shadow-[0_0_40px_rgba(240,161,50,0.08)]">
-                <div className="mb-4 font-mono text-[11px] text-[#F0A132]">WHITE-LABELED</div>
-                <div className="mb-3 flex h-12 items-center gap-3 rounded-xl border border-[#F0A132]/30 bg-[#0B0F14] px-3">
-                  <span className="flex h-8 w-8 items-center justify-center rounded-lg border border-[#F0A132]/50 bg-[#F0A132]/15 text-xs font-bold text-[#F0A132]">
-                    PL
-                  </span>
-                  <span className="text-sm font-semibold text-[#EAF0FA]">Partner Lens Co.</span>
-                </div>
-                <div className="space-y-2">
-                  <div className="h-3 rounded bg-[#F0A132]/25" />
-                  <div className="h-3 w-4/5 rounded bg-[#F0A132]/15" />
-                  <div className="h-3 w-3/5 rounded bg-[#F0A132]/10" />
-                </div>
-              </div>
+            <div className="space-y-5 p-6">
+              <div className="text-[11px] tracking-wide text-[#AAB2C0] uppercase">What swaps</div>
+              <ul className="space-y-4">
+                {[
+                  {
+                    title: "Brand chrome",
+                    body: "Wordmark, accent, and portal URL read as your company.",
+                  },
+                  {
+                    title: "Shop-facing apps",
+                    body: "Web and mobile carry your identity into every dispensary.",
+                  },
+                  {
+                    title: "Ops stays yours",
+                    body: "Catalog, stock, and dispatch controls remain with your team.",
+                  },
+                ].map((item) => (
+                  <li key={item.title} className="border-l-2 border-[#F0A132]/50 pl-4">
+                    <div className="text-sm font-medium text-[#EAF0FA]">{item.title}</div>
+                    <p className="mt-1 text-sm text-[#AAB2C0]">{item.body}</p>
+                  </li>
+                ))}
+              </ul>
             </div>
           </div>
         </div>

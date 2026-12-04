@@ -1,4 +1,4 @@
-import { Geist, Geist_Mono, Cormorant_Garamond } from "next/font/google"
+import { Geist, Geist_Mono } from "next/font/google"
 import type { Metadata } from "next"
 
 import "@workspace/ui/globals.css"
@@ -13,12 +13,6 @@ const geistSans = Geist({
 const geistMono = Geist_Mono({
   subsets: ["latin"],
   variable: "--font-mono",
-})
-
-const cormorant = Cormorant_Garamond({
-  subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
-  variable: "--font-display",
 })
 
 export const metadata: Metadata = {
@@ -36,14 +30,9 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn(
-        "dark antialiased",
-        geistSans.variable,
-        geistMono.variable,
-        cormorant.variable
-      )}
+      className={cn("dark antialiased", geistSans.variable, geistMono.variable)}
     >
-      <body className="min-h-screen bg-[#0B0F14] text-[#EAF0FA]">
+      <body className="min-h-screen bg-[#0B0F14] font-sans text-[#EAF0FA]">
         <ThemeProvider defaultTheme="dark" enableSystem={false}>
           {children}
         </ThemeProvider>

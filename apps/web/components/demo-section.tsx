@@ -18,183 +18,134 @@ export function DemoSection() {
   }
 
   return (
-    <section
-      className="w-full border-b border-[#F0A132]/10 px-6 py-24 lg:px-12"
-      id="demo"
-    >
-      <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-14 max-w-2xl text-center">
-          <div className="mb-3 font-mono text-xs tracking-widest text-[#F0A132] uppercase">
-            [ BOOK A DEMO ]
-          </div>
-          <h2 className="font-heading mb-4 text-4xl font-normal tracking-tight text-[#EAF0FA] sm:text-5xl">
+    <section className="w-full px-6 py-24 lg:px-8" id="demo">
+      <div className="mx-auto max-w-6xl">
+        <div className="mb-12 max-w-xl">
+          <h2 className="text-3xl font-medium tracking-tight text-[#EAF0FA] sm:text-4xl">
             See DrishX under your brand.
           </h2>
-          <p className="text-base leading-relaxed text-[#AAB2C0]">
+          <p className="mt-4 text-base leading-relaxed text-[#AAB2C0]">
             Tell us about your plants, shop network, and catalog. We will walk through a white-label
             rollout fit for your team.
           </p>
         </div>
 
-        <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 lg:gap-8">
-          <div className="flex flex-col justify-between rounded-3xl border border-[#F0A132]/25 bg-[#0F1620] p-8 sm:p-10 lg:col-span-5">
-            <div>
-              <h3 className="font-heading mb-2 text-2xl font-normal text-[#EAF0FA]">
-                Talk to platform sales
-              </h3>
-              <p className="mb-10 text-sm leading-relaxed text-[#AAB2C0]">
-                Prefer email or chat? Reach the team directly. We typically reply the same business
-                day.
-              </p>
+        <div className="grid grid-cols-1 gap-4 lg:grid-cols-12 lg:gap-5">
+          <div className="rounded-2xl border border-white/8 bg-[#0F1620] p-7 sm:p-8 lg:col-span-5">
+            <h3 className="text-lg font-medium text-[#EAF0FA]">Talk to platform sales</h3>
+            <p className="mt-2 mb-8 text-sm leading-relaxed text-[#AAB2C0]">
+              Prefer email or chat? We typically reply the same business day.
+            </p>
 
-              <div className="space-y-6">
-                <a
-                  className="group flex items-start gap-4 transition-colors"
-                  href="mailto:platform@drishx.com"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F0A132]/35 bg-[#0B0F14] text-[#F0A132]">
-                    <Mail className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-medium text-[#AAB2C0]">Email</span>
-                    <span className="mt-0.5 block text-base font-semibold text-[#EAF0FA] group-hover:text-[#F0A132]">
-                      platform@drishx.com
-                    </span>
-                  </span>
-                </a>
-
-                <a
-                  className="group flex items-start gap-4 transition-colors"
-                  href="https://wa.me/"
-                  rel="noopener noreferrer"
-                  target="_blank"
-                >
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#F0A132]/35 bg-[#0B0F14] text-[#F0A132]">
-                    <MessageCircle className="h-5 w-5" />
-                  </span>
-                  <span>
-                    <span className="block text-sm font-medium text-[#AAB2C0]">WhatsApp</span>
-                    <span className="mt-0.5 block text-base font-semibold text-[#EAF0FA] group-hover:text-[#F0A132]">
-                      Chat with sales
-                    </span>
-                  </span>
-                </a>
-              </div>
+            <div className="space-y-3">
+              <a
+                className="flex items-center gap-3 rounded-xl border border-white/6 bg-[#0B0F14] px-4 py-3 transition-colors hover:border-[#F0A132]/35"
+                href="mailto:platform@drishx.com"
+              >
+                <Mail className="h-4 w-4 text-[#F0A132]" />
+                <div>
+                  <div className="text-xs text-[#AAB2C0]">Email</div>
+                  <div className="text-sm text-[#EAF0FA]">platform@drishx.com</div>
+                </div>
+              </a>
+              <a
+                className="flex items-center gap-3 rounded-xl border border-white/6 bg-[#0B0F14] px-4 py-3 transition-colors hover:border-[#F0A132]/35"
+                href="https://wa.me/919999999999"
+                target="_blank"
+                rel="noreferrer"
+              >
+                <MessageCircle className="h-4 w-4 text-[#F0A132]" />
+                <div>
+                  <div className="text-xs text-[#AAB2C0]">WhatsApp</div>
+                  <div className="text-sm text-[#EAF0FA]">Chat with sales</div>
+                </div>
+              </a>
             </div>
           </div>
 
-          <div className="rounded-3xl border border-white/8 bg-[#0F1620] p-8 sm:p-10 lg:col-span-7">
-            <h3 className="font-heading mb-2 text-2xl font-normal text-[#EAF0FA]">
-              Request a demo
-            </h3>
-            <p className="mb-8 text-sm text-[#AAB2C0]">
-              A few details are enough. We will follow up by email.
-            </p>
-
+          <div className="rounded-2xl border border-white/8 bg-[#0F1620] p-7 sm:p-8 lg:col-span-7">
             {submitted ? (
-              <div className="flex min-h-64 flex-col items-start justify-center">
-                <p className="text-lg font-semibold text-[#EAF0FA]">Request sent.</p>
-                <p className="mt-2 max-w-sm text-sm leading-relaxed text-[#AAB2C0]">
-                  Thanks. We will get back to you shortly at the work email you provided.
+              <div className="flex min-h-80 flex-col items-start justify-center">
+                <div className="mb-3 text-sm font-medium text-[#F0A132]">Request received</div>
+                <h3 className="text-xl font-medium text-[#EAF0FA]">We will follow up by email.</h3>
+                <p className="mt-3 max-w-md text-sm leading-relaxed text-[#AAB2C0]">
+                  Thanks {formData.name || "there"}. Share any catalog samples in your reply if you
+                  have them ready.
                 </p>
-                <button
-                  className="mt-6 text-sm font-medium text-[#F0A132] transition-colors hover:text-[#E8941F]"
-                  type="button"
-                  onClick={() => {
-                    setSubmitted(false)
-                    setFormData({ name: "", email: "", company: "", message: "" })
-                  }}
-                >
-                  Send another
-                </button>
               </div>
             ) : (
-              <form className="space-y-5" onSubmit={handleSubmit}>
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2">
+              <>
+                <h3 className="mb-6 text-lg font-medium text-[#EAF0FA]">Request a demo</h3>
+                <form className="space-y-4" onSubmit={handleSubmit}>
+                  <div className="grid gap-4 sm:grid-cols-2">
+                    <div>
+                      <label className="mb-1.5 block text-xs font-medium text-[#AAB2C0]" htmlFor="demo-name">
+                        Name
+                      </label>
+                      <input
+                        id="demo-name"
+                        name="name"
+                        required
+                        value={formData.name}
+                        onChange={(e) => setFormData((s) => ({ ...s, name: e.target.value }))}
+                        className="w-full rounded-lg border border-white/10 bg-[#0B0F14] px-3 py-2.5 text-sm text-[#EAF0FA] outline-none placeholder:text-[#AAB2C0]/50 focus:border-[#F0A132]/50"
+                        placeholder="Your name"
+                      />
+                    </div>
+                    <div>
+                      <label className="mb-1.5 block text-xs font-medium text-[#AAB2C0]" htmlFor="demo-email">
+                        Work email
+                      </label>
+                      <input
+                        id="demo-email"
+                        name="email"
+                        type="email"
+                        required
+                        value={formData.email}
+                        onChange={(e) => setFormData((s) => ({ ...s, email: e.target.value }))}
+                        className="w-full rounded-lg border border-white/10 bg-[#0B0F14] px-3 py-2.5 text-sm text-[#EAF0FA] outline-none placeholder:text-[#AAB2C0]/50 focus:border-[#F0A132]/50"
+                        placeholder="you@company.com"
+                      />
+                    </div>
+                  </div>
                   <div>
-                    <label
-                      className="mb-2 block text-sm font-medium text-[#EAF0FA]"
-                      htmlFor="demo-name"
-                    >
-                      Name
+                    <label className="mb-1.5 block text-xs font-medium text-[#AAB2C0]" htmlFor="demo-company">
+                      Company
                     </label>
                     <input
-                      className="w-full rounded-xl border border-white/10 bg-[#0B0F14] px-4 py-3 text-sm text-[#EAF0FA] placeholder:text-[#AAB2C0]/40 outline-none transition-colors focus:border-[#F0A132]"
-                      id="demo-name"
-                      name="name"
-                      placeholder="Your name"
+                      id="demo-company"
+                      name="company"
                       required
-                      type="text"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      value={formData.company}
+                      onChange={(e) => setFormData((s) => ({ ...s, company: e.target.value }))}
+                      className="w-full rounded-lg border border-white/10 bg-[#0B0F14] px-3 py-2.5 text-sm text-[#EAF0FA] outline-none placeholder:text-[#AAB2C0]/50 focus:border-[#F0A132]/50"
+                      placeholder="Lens brand or wholesale group"
                     />
                   </div>
                   <div>
-                    <label
-                      className="mb-2 block text-sm font-medium text-[#EAF0FA]"
-                      htmlFor="demo-email"
-                    >
-                      Work email
+                    <label className="mb-1.5 block text-xs font-medium text-[#AAB2C0]" htmlFor="demo-message">
+                      Message
                     </label>
-                    <input
-                      className="w-full rounded-xl border border-white/10 bg-[#0B0F14] px-4 py-3 text-sm text-[#EAF0FA] placeholder:text-[#AAB2C0]/40 outline-none transition-colors focus:border-[#F0A132]"
-                      id="demo-email"
-                      name="email"
-                      placeholder="you@company.com"
+                    <textarea
+                      id="demo-message"
+                      name="message"
                       required
-                      type="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      rows={4}
+                      value={formData.message}
+                      onChange={(e) => setFormData((s) => ({ ...s, message: e.target.value }))}
+                      className="min-h-28 w-full resize-y rounded-lg border border-white/10 bg-[#0B0F14] px-3 py-2.5 text-sm text-[#EAF0FA] outline-none placeholder:text-[#AAB2C0]/50 focus:border-[#F0A132]/50"
+                      placeholder="Plants, shop count, catalog size, timeline..."
                     />
                   </div>
-                </div>
-
-                <div>
-                  <label
-                    className="mb-2 block text-sm font-medium text-[#EAF0FA]"
-                    htmlFor="demo-company"
+                  <button
+                    type="submit"
+                    className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-[#F0A132] px-4 py-2.5 text-sm font-semibold text-[#0B0F14] transition-colors hover:bg-[#E8941F] sm:w-auto"
                   >
-                    Company
-                  </label>
-                  <input
-                    className="w-full rounded-xl border border-white/10 bg-[#0B0F14] px-4 py-3 text-sm text-[#EAF0FA] placeholder:text-[#AAB2C0]/40 outline-none transition-colors focus:border-[#F0A132]"
-                    id="demo-company"
-                    name="company"
-                    placeholder="Lens brand or wholesale group"
-                    required
-                    type="text"
-                    value={formData.company}
-                    onChange={(e) => setFormData({ ...formData, company: e.target.value })}
-                  />
-                </div>
-
-                <div>
-                  <label
-                    className="mb-2 block text-sm font-medium text-[#EAF0FA]"
-                    htmlFor="demo-message"
-                  >
-                    Message
-                  </label>
-                  <textarea
-                    className="min-h-32 w-full resize-y rounded-xl border border-white/10 bg-[#0B0F14] px-4 py-3 text-sm text-[#EAF0FA] placeholder:text-[#AAB2C0]/40 outline-none transition-colors focus:border-[#F0A132]"
-                    id="demo-message"
-                    name="message"
-                    placeholder="Plants, shop count, catalog size, timeline..."
-                    required
-                    rows={5}
-                    value={formData.message}
-                    onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                  />
-                </div>
-
-                <button
-                  className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-[#F0A132] py-3.5 text-sm font-semibold text-[#0B0F14] transition-all hover:bg-[#E8941F] sm:w-auto sm:px-8"
-                  type="submit"
-                >
-                  <Send className="h-4 w-4" />
-                  Book a demo
-                </button>
-              </form>
+                    Book a demo
+                    <Send className="h-3.5 w-3.5" />
+                  </button>
+                </form>
+              </>
             )}
           </div>
         </div>
