@@ -48,7 +48,7 @@ const SECTIONS: LegalSection[] = [
 export default function TermsAndConditionsPage() {
   return (
     <LegalPageShell
-      caption="[ TERMS & CONDITIONS ]"
+      caption="TERMS & CONDITIONS"
       title="Terms & Conditions"
       summary="Draft terms for using the DrishX white-label platform. Readable structure while final legal text is prepared."
       updatedAt="December 3, 2026"

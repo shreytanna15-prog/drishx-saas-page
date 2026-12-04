@@ -50,7 +50,7 @@ const SECTIONS: LegalSection[] = [
 export default function PrivacyPolicyPage() {
   return (
     <LegalPageShell
-      caption="[ PRIVACY POLICY ]"
+      caption="PRIVACY POLICY"
       title="Privacy Policy"
       summary="Draft notice for the DrishX white-label platform. Structured for readability while final counsel-ready copy is prepared."
       updatedAt="December 3, 2026"

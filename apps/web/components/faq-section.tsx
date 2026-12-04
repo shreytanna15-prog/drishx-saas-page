@@ -1,7 +1,7 @@
 "use client"
 
 import * as React from "react"
-import { ChevronDown } from "lucide-react"
+import { Plus, Minus } from "lucide-react"
 
 const FAQS = [
   {
@@ -61,65 +61,63 @@ export function FaqSection() {
           </p>
         </div>
 
-        <div className="mx-auto mt-12 max-w-2xl">
-          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0F1620]">
-            {FAQS.map((item, index) => {
-              const open = openId === item.id
-              return (
-                <div
-                  key={item.id}
-                  className={index > 0 ? "border-t border-white/8" : undefined}
+        <div className="mx-auto mt-12 max-w-3xl border-t border-white/10">
+          {FAQS.map((item) => {
+            const open = openId === item.id
+            return (
+              <div key={item.id} className="border-b border-white/10">
+                <button
+                  type="button"
+                  aria-expanded={open}
+                  aria-controls={`faq-panel-${item.id}`}
+                  className="flex w-full items-start justify-between gap-6 py-5 text-left sm:py-6"
+                  onClick={() => setOpenId(open ? null : item.id)}
                 >
-                  <button
-                    type="button"
-                    aria-expanded={open}
-                    aria-controls={`faq-panel-${item.id}`}
-                    className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/2 sm:px-6 sm:py-5"
-                    onClick={() => setOpenId(open ? null : item.id)}
-                  >
-                    <span className="flex min-w-0 gap-3 sm:gap-4">
-                      <span className="mt-0.5 font-mono text-[11px] tracking-wide text-[#F0A132]">
-                        {String(index + 1).padStart(2, "0")}
-                      </span>
-                      <span className="text-sm font-medium text-[#EAF0FA] sm:text-[15px]">
-                        {item.question}
-                      </span>
-                    </span>
-                    <ChevronDown
-                      className={`mt-0.5 h-4 w-4 shrink-0 transition-transform duration-200 ${
-                        open ? "rotate-180 text-[#F0A132]" : "text-[#AAB2C0]"
-                      }`}
-                      aria-hidden
-                    />
-                  </button>
-
-                  <div
-                    id={`faq-panel-${item.id}`}
-                    className={`grid transition-[grid-template-rows] duration-300 ease-out ${
-                      open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  <span className="min-w-0 text-[15px] font-medium leading-snug text-[#EAF0FA] sm:text-base">
+                    {item.question}
+                  </span>
+                  <span
+                    className={`mt-0.5 flex h-6 w-6 shrink-0 items-center justify-center rounded-full border transition-colors ${
+                      open
+                        ? "border-[#F0A132]/50 text-[#F0A132]"
+                        : "border-white/15 text-[#AAB2C0]"
                     }`}
+                    aria-hidden
                   >
-                    <div className="overflow-hidden">
-                      <p className="px-5 pb-5 pl-12 text-sm leading-relaxed text-[#AAB2C0] sm:px-6 sm:pl-13 sm:pb-5">
-                        {item.answer}
-                      </p>
-                    </div>
+                    {open ? (
+                      <Minus className="h-3.5 w-3.5" strokeWidth={2.5} />
+                    ) : (
+                      <Plus className="h-3.5 w-3.5" strokeWidth={2.5} />
+                    )}
+                  </span>
+                </button>
+
+                <div
+                  id={`faq-panel-${item.id}`}
+                  className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                    open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                  }`}
+                >
+                  <div className="overflow-hidden">
+                    <p className="max-w-2xl pb-6 pr-10 text-sm leading-relaxed text-[#AAB2C0] sm:text-[15px]">
+                      {item.answer}
+                    </p>
                   </div>
                 </div>
-              )
-            })}
-          </div>
-
-          <p className="mt-8 text-center text-sm text-[#AAB2C0]">
-            Still deciding fit?{" "}
-            <a
-              className="font-medium text-[#F0A132] transition-colors hover:text-[#E8941F]"
-              href="#demo"
-            >
-              Book a demo
-            </a>
-          </p>
+              </div>
+            )
+          })}
         </div>
+
+        <p className="mt-10 text-center text-sm text-[#AAB2C0]">
+          Still deciding fit?{" "}
+          <a
+            className="font-medium text-[#F0A132] transition-colors hover:text-[#E8941F]"
+            href="#demo"
+          >
+            Book a demo
+          </a>
+        </p>
       </div>
     </section>
   )
