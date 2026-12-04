@@ -26,8 +26,8 @@ export function Navbar() {
           <a className="transition-colors hover:text-[#EAF0FA]" href="#white-label">
             White label
           </a>
-          <a className="transition-colors hover:text-[#EAF0FA]" href="#rollout">
-            Rollout
+          <a className="transition-colors hover:text-[#EAF0FA]" href="#pricing">
+            Pricing
           </a>
           <a className="transition-colors hover:text-[#EAF0FA]" href="#faq">
             FAQ

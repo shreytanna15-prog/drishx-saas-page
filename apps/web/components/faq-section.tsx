@@ -2,7 +2,6 @@
 
 import * as React from "react"
 import { ChevronDown } from "lucide-react"
-import { cn } from "@workspace/ui/lib/utils"
 
 const FAQS = [
   {
@@ -30,6 +29,12 @@ const FAQS = [
       "Yes. The same shop account works on the branded web portal and mobile apps, so counters can order on the floor and finish on desktop.",
   },
   {
+    id: "pricing",
+    question: "How does commercial pricing work?",
+    answer:
+      "There is one commercial plan. Scope and pricing depend on plants, shop count, and catalog size. We quote after a demo walkthrough.",
+  },
+  {
     id: "timeline",
     question: "How long does a typical rollout take?",
     answer:
@@ -37,66 +42,84 @@ const FAQS = [
   },
 ] as const
 
+type FaqId = (typeof FAQS)[number]["id"]
+
+const DEFAULT_OPEN: FaqId = FAQS[0].id
+
 export function FaqSection() {
-  const [openId, setOpenId] = React.useState<string | null>(FAQS[0].id)
+  const [openId, setOpenId] = React.useState<FaqId | null>(DEFAULT_OPEN)
 
   return (
-    <section className="w-full border-t border-white/6 px-6 py-24 lg:px-8" id="faq">
+    <section className="w-full px-6 py-20 lg:px-8" id="faq">
       <div className="mx-auto max-w-6xl">
-        <div className="mb-10 max-w-xl">
-          <h2 className="text-3xl font-medium tracking-tight text-[#EAF0FA] sm:text-4xl">
+        <div className="mx-auto max-w-xl text-center">
+          <h2 className="text-xl font-medium tracking-tight text-[#EAF0FA] sm:text-2xl lg:text-[28px] lg:leading-snug">
             Questions brands ask first.
           </h2>
-          <p className="mt-4 text-base leading-relaxed text-[#AAB2C0]">
-            Hosting, branding depth, data isolation, apps, and rollout timing.
+          <p className="mx-auto mt-3 max-w-md text-sm leading-relaxed text-[#AAB2C0] sm:text-[15px]">
+            Hosting, white-label depth, data, apps, pricing, and rollout.
           </p>
         </div>
 
-        <div className="mx-auto max-w-3xl divide-y divide-white/6 border-y border-white/6">
-          {FAQS.map((item) => {
-            const open = openId === item.id
-            return (
-              <div key={item.id}>
-                <button
-                  type="button"
-                  aria-expanded={open}
-                  aria-controls={`faq-panel-${item.id}`}
-                  className="flex w-full items-center justify-between gap-4 py-5 text-left"
-                  onClick={() => setOpenId(open ? null : item.id)}
-                >
-                  <span className="text-sm font-medium text-[#EAF0FA] sm:text-base">
-                    {item.question}
-                  </span>
-                  <ChevronDown
-                    className={cn(
-                      "h-4 w-4 shrink-0 text-[#AAB2C0] transition-transform",
-                      open && "rotate-180 text-[#F0A132]"
-                    )}
-                  />
-                </button>
+        <div className="mx-auto mt-12 max-w-2xl">
+          <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0F1620]">
+            {FAQS.map((item, index) => {
+              const open = openId === item.id
+              return (
                 <div
-                  id={`faq-panel-${item.id}`}
-                  className={cn(
-                    "grid transition-[grid-template-rows] duration-300",
-                    open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
-                  )}
+                  key={item.id}
+                  className={index > 0 ? "border-t border-white/8" : undefined}
                 >
-                  <div className="overflow-hidden">
-                    <p className="pb-5 pr-8 text-sm leading-relaxed text-[#AAB2C0]">{item.answer}</p>
+                  <button
+                    type="button"
+                    aria-expanded={open}
+                    aria-controls={`faq-panel-${item.id}`}
+                    className="flex w-full items-start justify-between gap-4 px-5 py-4 text-left transition-colors hover:bg-white/2 sm:px-6 sm:py-5"
+                    onClick={() => setOpenId(open ? null : item.id)}
+                  >
+                    <span className="flex min-w-0 gap-3 sm:gap-4">
+                      <span className="mt-0.5 font-mono text-[11px] tracking-wide text-[#F0A132]">
+                        {String(index + 1).padStart(2, "0")}
+                      </span>
+                      <span className="text-sm font-medium text-[#EAF0FA] sm:text-[15px]">
+                        {item.question}
+                      </span>
+                    </span>
+                    <ChevronDown
+                      className={`mt-0.5 h-4 w-4 shrink-0 transition-transform duration-200 ${
+                        open ? "rotate-180 text-[#F0A132]" : "text-[#AAB2C0]"
+                      }`}
+                      aria-hidden
+                    />
+                  </button>
+
+                  <div
+                    id={`faq-panel-${item.id}`}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                      open ? "grid-rows-[1fr]" : "grid-rows-[0fr]"
+                    }`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="px-5 pb-5 pl-12 text-sm leading-relaxed text-[#AAB2C0] sm:px-6 sm:pl-13 sm:pb-5">
+                        {item.answer}
+                      </p>
+                    </div>
                   </div>
                 </div>
-              </div>
-            )
-          })}
-        </div>
+              )
+            })}
+          </div>
 
-        <p className="mx-auto mt-10 max-w-3xl text-center text-sm text-[#AAB2C0]">
-          Need a walkthrough for your catalog?{" "}
-          <a className="font-medium text-[#F0A132] hover:text-[#E8941F]" href="#demo">
-            Book a demo
-          </a>
-          .
-        </p>
+          <p className="mt-8 text-center text-sm text-[#AAB2C0]">
+            Still deciding fit?{" "}
+            <a
+              className="font-medium text-[#F0A132] transition-colors hover:text-[#E8941F]"
+              href="#demo"
+            >
+              Book a demo
+            </a>
+          </p>
+        </div>
       </div>
     </section>
   )
