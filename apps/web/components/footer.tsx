@@ -1,6 +1,10 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
+import { ArrowUpRight } from "lucide-react"
+
+const WHOLESALE_SITE_URL =
+  process.env.NEXT_PUBLIC_WHOLESALE_URL?.trim() || "https://drishx.com"
 
 export function Footer() {
   return (
@@ -31,6 +35,15 @@ export function Footer() {
             <Link className="transition-colors hover:text-[#EAF0FA]" href="/terms-and-conditions">
               Terms &amp; Conditions
             </Link>
+            <a
+              className="inline-flex items-center gap-1 text-[#F0A132] transition-colors hover:text-[#E8941F]"
+              href={WHOLESALE_SITE_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+            >
+              DrishX Wholesale
+              <ArrowUpRight className="h-3 w-3" />
+            </a>
           </div>
         </div>
       </div>

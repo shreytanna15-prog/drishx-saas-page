@@ -3,7 +3,10 @@
 import * as React from "react"
 import Link from "next/link"
 import Image from "next/image"
-import { Menu, X } from "lucide-react"
+import { ArrowUpRight, Menu, X } from "lucide-react"
+
+const WHOLESALE_SITE_URL =
+  process.env.NEXT_PUBLIC_WHOLESALE_URL?.trim() || "https://drishx.com"
 
 const NAV_LINKS = [
   { href: "#product", label: "Product" },
@@ -64,6 +67,15 @@ export function Navbar() {
               {link.label}
             </a>
           ))}
+          <a
+            className="inline-flex items-center gap-1 text-[#F0A132] transition-colors hover:text-[#E8941F]"
+            href={WHOLESALE_SITE_URL}
+            rel="noopener noreferrer"
+            target="_blank"
+          >
+            DrishX Wholesale
+            <ArrowUpRight className="h-3.5 w-3.5" />
+          </a>
         </nav>
 
         <div className="flex items-center gap-2 sm:gap-3">
@@ -110,6 +122,16 @@ export function Navbar() {
               onClick={() => setOpen(false)}
             >
               Contact
+            </a>
+            <a
+              className="inline-flex items-center gap-1.5 rounded-md px-3 py-2.5 text-sm text-[#F0A132] transition-colors hover:bg-white/4"
+              href={WHOLESALE_SITE_URL}
+              rel="noopener noreferrer"
+              target="_blank"
+              onClick={() => setOpen(false)}
+            >
+              DrishX Wholesale
+              <ArrowUpRight className="h-3.5 w-3.5" />
             </a>
           </nav>
         </div>
